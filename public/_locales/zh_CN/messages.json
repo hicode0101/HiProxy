@@ -34,6 +34,7 @@
     "profiles_add": { "message": "新增配置" },
     "profiles_name_ph": { "message": "配置名称，如 http-8080" },
     "profiles_in_use": { "message": "使用中" },
+    "profiles_drag_sort": { "message": "拖动调整顺序" },
     "profiles_set_current": { "message": "设为当前代理" },
     "profiles_detail": { "message": "编辑 bypass 与认证" },
     "profiles_empty": { "message": "暂无配置，点击上方按钮新增" },

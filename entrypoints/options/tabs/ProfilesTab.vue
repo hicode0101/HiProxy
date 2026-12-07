@@ -3,6 +3,7 @@
  * 代理配置 Tab
  * - 列表内编辑的是"草稿"，点击【批量保存】才写入配置（保留旧版的使用习惯）
  * - 每行可设为当前代理 / 打开详情弹窗 / 删除
+ * - 按住行首 Chrome 图标拖动可调整顺序（同样属于草稿编辑，保存后生效）
  * - 行内有校验红框：名称非空且不重复、host 非空、端口 1~65535
  */
 import { computed, ref, watch } from 'vue';
@@ -46,6 +47,8 @@ const modalShow = ref(false);
 const modalProfile = ref<ProxyProfile | null>(null);
 /** 新增模板选择 */
 const templateKey = ref('blank');
+/** 拖动排序：正在拖动的行索引（null = 未在拖动） */
+const dragIndex = ref<number | null>(null);
 
 const schemeOptions = (['http', 'https', 'socks4', 'socks5'] as ProxyScheme[]).map((v) => ({
   label: v.toUpperCase(),
@@ -83,6 +86,41 @@ function addFromTemplate() {
 function removeRow(index: number) {
   drafts.value.splice(index, 1);
   dirty.value = true;
+}
+
+/** 行首图标开始拖动：携带行索引，拖影用整行而非小图标 */
+function onDragStart(index: number, e: DragEvent) {
+  dragIndex.value = index;
+  if (!e.dataTransfer) return;
+  e.dataTransfer.effectAllowed = 'move';
+  // 自定义 MIME 避免把索引当文本拖进输入框；Firefox 也需要 setData 才能进入拖拽
+  e.dataTransfer.setData('application/x-hiproxy-row', String(index));
+  const rowEl = (e.currentTarget as HTMLElement).closest('.row');
+  if (rowEl) e.dataTransfer.setDragImage(rowEl, 24, 24);
+}
+
+function onDragEnd() {
+  dragIndex.value = null;
+}
+
+/** 拖动经过其它行：越过该行中线时实时交换位置（跟随光标，无需松手落点） */
+function onDragOver(index: number, e: DragEvent) {
+  const from = dragIndex.value;
+  if (from === null || from === index) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+  const crossMid =
+    from < index ? e.clientY > rect.top + rect.height / 2 : e.clientY < rect.top + rect.height / 2;
+  if (!crossMid) return;
+  drafts.value.splice(index, 0, drafts.value.splice(from, 1)[0]);
+  dragIndex.value = index;
+  dirty.value = true;
+}
+
+/** 排序已在 dragover 实时完成，drop 仅阻止浏览器默认行为 */
+function onDrop(e: DragEvent) {
+  e.preventDefault();
 }
 
 function openDetail(row: ProxyProfile) {
@@ -168,12 +206,24 @@ function resetAll() {
         v-for="(row, index) in drafts"
         :key="row.id"
         class="row"
-        :class="{ invalid: issuesByRow.has(index) }"
+        :class="{ invalid: issuesByRow.has(index), dragging: dragIndex === index }"
+        @dragover="onDragOver(index, $event)"
+        @drop="onDrop"
       >
-        <!-- 行首图标：以配置色渲染，直观标识该行 -->
-        <span class="row-icon">
-          <n-icon :component="LogoChrome" :color="row.color" :size="24" />
-        </span>
+        <!-- 行首图标：以配置色渲染，直观标识该行；可按住拖动调整顺序 -->
+        <n-tooltip trigger="hover">
+          <template #trigger>
+            <span
+              class="row-icon"
+              draggable="true"
+              @dragstart="onDragStart(index, $event)"
+              @dragend="onDragEnd"
+            >
+              <n-icon :component="LogoChrome" :color="row.color" :size="24" />
+            </span>
+          </template>
+          {{ t('profiles_drag_sort') }}
+        </n-tooltip>
 
         <n-color-picker
           v-model:value="row.color"
@@ -302,6 +352,12 @@ function resetAll() {
   align-items: center;
   justify-content: center;
   flex: none;
+  cursor: grab;
+}
+
+/* 正在拖动的行：弱化显示，位置由实时交换体现 */
+.row.dragging {
+  opacity: 0.45;
 }
 
 .name-cell {

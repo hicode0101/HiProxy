@@ -34,6 +34,7 @@
     "profiles_add": { "message": "Add Profile" },
     "profiles_name_ph": { "message": "Profile name, e.g. http-8080" },
     "profiles_in_use": { "message": "In use" },
+    "profiles_drag_sort": { "message": "Drag to reorder" },
     "profiles_set_current": { "message": "Set as active proxy" },
     "profiles_detail": { "message": "Edit bypass list & auth" },
     "profiles_empty": { "message": "No profiles yet. Click the button above to add one." },
