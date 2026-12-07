@@ -4,7 +4,7 @@
 
 **用于Chrome浏览器的代理管理扩展（Chrome Manifest V3）**
 
-全新 v4 重写：Vue 3 + WXT + TypeScript，Win11 (Fluent Design) 风格界面，
+全新 v4 重写：Vue 3 + WXT + TypeScript，Fluent Design 风格界面，
 在 3.x 全部能力之上新增 **自动切换**、**PAC 脚本模式** 与 **代理认证**。
 
 [English](README.en-US.md) | 简体中文

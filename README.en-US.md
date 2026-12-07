@@ -4,7 +4,7 @@
 
 **Proxy management extension for the Chrome browser (Chrome Manifest V3)**
 
-Fully rewritten in v4 with Vue 3 + WXT + TypeScript and a Windows 11 (Fluent Design) UI,
+Fully rewritten in v4 with Vue 3 + WXT + TypeScript and a Fluent Design UI,
 carrying over everything from 3.x and adding **Auto Switch**, **PAC Script mode** and **Proxy Authentication**.
 
 English | [简体中文](README.md)
