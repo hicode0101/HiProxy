@@ -9,11 +9,11 @@
 
 [English](README.en-US.md) | 简体中文
 
-![Version](https://img.shields.io/badge/version-4.0.0-005FB8?logo=googlechrome&logoColor=white)
 ![Manifest V3](https://img.shields.io/badge/Manifest%20V3-✓-34A853)
 ![Vue 3](https://img.shields.io/badge/Vue-3-42B883?logo=vuedotjs&logoColor=white)
 ![WXT](https://img.shields.io/badge/WXT-framework-7C3AED)
 ![TypeScript](https://img.shields.io/badge/TypeScript-✓-3178C6?logo=typescript&logoColor=white)
+[![Release](https://img.shields.io/github/v/release/hicode0101/HiProxy?label=Release&logo=googlechrome&logoColor=white&color=green)](https://github.com/hicode0101/HiProxy/releases/latest)
 
 </div>
 
